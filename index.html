@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Kitty Surprise 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    border: 15px solid #ffb6c1;
+    font-family: "Comic Sans MS", "Brush Script MT", cursive;
+    text-align: center;
+    color: #ff69b4;
+    overflow-x: hidden;
+  }
+
+  h1, h2, p {
+    margin: 15px;
+  }
+
+  button {
+    background-color: #ffb6c1;
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff69b4;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .section {
+    margin: 40px auto;
+    width: 90%;
+    max-width: 600px;
+    background-color: #fff0f5;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 0 10px #ffb6c1;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sparkle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    border-radius: 50%;
+    animation: sparkle 3s linear infinite;
+  }
+
+  @keyframes sparkle {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(800px) scale(0.5); opacity: 0; }
+  }
+
+  img {
+    width: 80%;
+    border-radius: 20px;
+    margin: 10px 0;
+  }
+
+  a.spotify {
+    display: inline-block;
+    background: #1db954;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  a.spotify:hover {
+    background: #14833b;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎀 Would you like to open this? 🎀</h1>
+<button id="yesBtn">Yes 💕</button>
+<button id="noBtn">No 💔</button>
+
+<p id="pleaseText" class="hidden">Please open it... it’s worth it 💗</p>
+
+<div id="content" class="hidden">
+  <div class="section">
+    <h2>🌸 Our First Picture 🌸</h2>
+    <img src="your-first-picture.jpg" alt="First Picture">
+    <p>Write your message here 💌</p>
+  </div>
+
+  <div class="section">
+    <h2>🐾 Our Fur Babies 🐾</h2>
+    <img src="your-furbabies-picture.jpg" alt="Fur Babies">
+    <p>Write your message about them here 💖</p>
+  </div>
+
+  <div class="section">
+    <h2>💗 10 Things I Like About You 💗</h2>
+    <ol>
+      <li>Thing #1</li>
+      <li>Thing #2</li>
+      <li>Thing #3</li>
+      <li>Thing #4</li>
+      <li>Thing #5</li>
+      <li>Thing #6</li>
+      <li>Thing #7</li>
+      <li>Thing #8</li>
+      <li>Thing #9</li>
+      <li>Thing #10</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>💞 Things I Want You To Change (But I Still Love You) 💞</h2>
+    <p>Write your gentle notes here 🥺</p>
+  </div>
+
+  <div class="section">
+    <h2>🍰 Date Ideas 🍰</h2>
+    <ul>
+      <li>Date idea #1</li>
+      <li>Date idea #2</li>
+      <li>Date idea #3</li>
+      <li>Date idea #4</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>🎧 Our Song 🎧</h2>
+    <p>Click below to listen on Spotify 💕</p>
+    <a href="YOUR-SPOTIFY-LINK-HERE" class="spotify" target="_blank">Play Song 🎶</a>
+  </div>
+
+  <p>💖 I said yes. 💖</p>
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const pleaseText = document.getElementById('pleaseText');
+  const content = document.getElementById('content');
+
+  yesBtn.addEventListener('click', () => {
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+    pleaseText.style.display = 'none';
+    document.querySelector('h1').style.display = 'none';
+    content.classList.remove('hidden');
+  });
+
+  noBtn.addEventListener('click', () => {
+    pleaseText.classList.remove('hidden');
+  });
+
+  // Sparkle animation
+  for (let i = 0; i < 20; i++) {
+    let sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+    sparkle.style.animationDuration = 3 + Math.random() * 2 + 's';
+    sparkle.style.background = Math.random() > 0.5 ? '#ffb6c1' : '#ff69b4';
+    document.body.appendChild(sparkle);
+  }
+</script>
+
+</body>
+</html>
